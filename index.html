@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptCraft - AI Image Prompt Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="ri-magic-line"></i>
+                <span>PromptCraft</span>
+            </div>
+            <p class="tagline">AI-Powered Image Prompt Generator for Nanobanana</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- API Key Section -->
+            <section class="card api-section">
+                <div class="card-header">
+                    <i class="ri-key-2-line"></i>
+                    <h2>Gemini API Key</h2>
+                </div>
+                <div class="api-input-wrapper">
+                    <input type="password" id="apiKey" placeholder="Enter your Gemini API key..." class="input-field">
+                    <button id="toggleApiKey" class="btn-icon" title="Show/Hide API Key">
+                        <i class="ri-eye-off-line"></i>
+                    </button>
+                </div>
+                <p class="helper-text"><i class="ri-information-line"></i> API key จะถูกใช้เพื่อเชื่อมต่อกับ Gemini AI สำหรับสร้าง prompt ที่มีคุณภาพ</p>
+            </section>
+
+            <!-- Main Form Grid -->
+            <div class="form-grid">
+                <!-- Left Column: Settings -->
+                <div class="settings-column">
+                    <!-- Image Type -->
+                    <section class="card">
+                        <div class="card-header">
+                            <i class="ri-image-line"></i>
+                            <h2>ประเภทภาพ</h2>
+                        </div>
+                        <div class="option-grid">
+                            <label class="option-card">
+                                <input type="radio" name="imageType" value="poster" checked>
+                                <div class="option-content">
+                                    <i class="ri-film-line"></i>
+                                    <span>Poster</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="imageType" value="infographic">
+                                <div class="option-content">
+                                    <i class="ri-bar-chart-box-line"></i>
+                                    <span>Infographic</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="imageType" value="social-media">
+                                <div class="option-content">
+                                    <i class="ri-smartphone-line"></i>
+                                    <span>Social Media</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="imageType" value="banner">
+                                <div class="option-content">
+                                    <i class="ri-layout-top-line"></i>
+                                    <span>Banner</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="imageType" value="presentation">
+                                <div class="option-content">
+                                    <i class="ri-slideshow-line"></i>
+                                    <span>Presentation</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="imageType" value="thumbnail">
+                                <div class="option-content">
+                                    <i class="ri-play-circle-line"></i>
+                                    <span>Thumbnail</span>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Aspect Ratio -->
+                    <section class="card">
+                        <div class="card-header">
+                            <i class="ri-aspect-ratio-line"></i>
+                            <h2>สัดส่วนภาพ</h2>
+                        </div>
+                        <div class="option-grid ratio-grid">
+                            <label class="option-card">
+                                <input type="radio" name="aspectRatio" value="1:1" checked>
+                                <div class="option-content">
+                                    <div class="ratio-preview square"></div>
+                                    <span>1:1</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="aspectRatio" value="16:9">
+                                <div class="option-content">
+                                    <div class="ratio-preview wide"></div>
+                                    <span>16:9</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="aspectRatio" value="9:16">
+                                <div class="option-content">
+                                    <div class="ratio-preview tall"></div>
+                                    <span>9:16</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="aspectRatio" value="4:3">
+                                <div class="option-content">
+                                    <div class="ratio-preview standard"></div>
+                                    <span>4:3</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="aspectRatio" value="3:4">
+                                <div class="option-content">
+                                    <div class="ratio-preview portrait"></div>
+                                    <span>3:4</span>
+                                </div>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="aspectRatio" value="21:9">
+                                <div class="option-content">
+                                    <div class="ratio-preview ultrawide"></div>
+                                    <span>21:9</span>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Style -->
+                    <section class="card">
+                        <div class="card-header">
+                            <i class="ri-palette-line"></i>
+                            <h2>สไตล์</h2>
+                        </div>
+                        <select id="styleSelect" class="select-field">
+                            <option value="modern-minimalist">Modern Minimalist</option>
+                            <option value="flat-design">Flat Design</option>
+                            <option value="3d-render">3D Render</option>
+                            <option value="isometric">Isometric</option>
+                            <option value="watercolor">Watercolor</option>
+                            <option value="retro-vintage">Retro / Vintage</option>
+                            <option value="cyberpunk">Cyberpunk</option>
+                            <option value="neon-glow">Neon Glow</option>
+                            <option value="hand-drawn">Hand Drawn</option>
+                            <option value="photorealistic">Photorealistic</option>
+                            <option value="gradient-mesh">Gradient Mesh</option>
+                            <option value="paper-cut">Paper Cut</option>
+                            <option value="line-art">Line Art</option>
+                            <option value="pop-art">Pop Art</option>
+                            <option value="japanese-anime">Japanese Anime</option>
+                        </select>
+                    </section>
+
+                    <!-- Color Mood -->
+                    <section class="card">
+                        <div class="card-header">
+                            <i class="ri-contrast-2-line"></i>
+                            <h2>โทนสี / อารมณ์</h2>
+                        </div>
+                        <select id="colorMood" class="select-field">
+                            <option value="vibrant">Vibrant & Energetic</option>
+                            <option value="pastel">Pastel & Soft</option>
+                            <option value="dark-moody">Dark & Moody</option>
+                            <option value="warm">Warm Tones</option>
+                            <option value="cool">Cool Tones</option>
+                            <option value="monochrome">Monochrome</option>
+                            <option value="neon">Neon Colors</option>
+                            <option value="earth-tones">Earth Tones</option>
+                            <option value="gradient">Gradient Mix</option>
+                            <option value="black-gold">Black & Gold</option>
+                        </select>
+                    </section>
+
+                    <!-- Language -->
+                    <section class="card">
+                        <div class="card-header">
+                            <i class="ri-translate-2"></i>
+                            <h2>ภาษา Prompt</h2>
+                        </div>
+                        <select id="promptLanguage" class="select-field">
+                            <option value="english">English</option>
+                            <option value="thai">ภาษาไทย</option>
+                        </select>
+                    </section>
+                </div>
+
+                <!-- Right Column: Content -->
+                <div class="content-column">
+                    <!-- Content Input -->
+                    <section class="card content-card">
+                        <div class="card-header">
+                            <i class="ri-file-text-line"></i>
+                            <h2>เนื้อหา / ข้อมูล</h2>
+                        </div>
+                        <div class="content-fields">
+                            <div class="field-group">
+                                <label for="title">หัวข้อหลัก</label>
+                                <input type="text" id="title" placeholder="เช่น Summer Sale 2024, Data Science Workshop..." class="input-field">
+                            </div>
+                            <div class="field-group">
+                                <label for="subtitle">หัวข้อรอง (ถ้ามี)</label>
+                                <input type="text" id="subtitle" placeholder="เช่น ลดสูงสุด 70%, เรียนรู้ AI ใน 3 ชั่วโมง..." class="input-field">
+                            </div>
+                            <div class="field-group">
+                                <label for="description">รายละเอียดเพิ่มเติม</label>
+                                <textarea id="description" rows="4" placeholder="อธิบายเนื้อหาที่ต้องการแสดงในภาพ เช่น ข้อมูลสถิติ, จุดเด่น, รายการสิ่งที่ต้องการแสดง..." class="input-field"></textarea>
+                            </div>
+                            <div class="field-group">
+                                <label for="targetAudience">กลุ่มเป้าหมาย</label>
+                                <input type="text" id="targetAudience" placeholder="เช่น นักศึกษา, นักธุรกิจ, คนรักสุขภาพ..." class="input-field">
+                            </div>
+                            <div class="field-group">
+                                <label for="additionalElements">องค์ประกอบเพิ่มเติม</label>
+                                <input type="text" id="additionalElements" placeholder="เช่น QR Code, Logo, Icon ต่างๆ, ภาพประกอบ..." class="input-field">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Advanced Options -->
+                    <section class="card">
+                        <div class="card-header collapsible" id="advancedToggle">
+                            <div class="header-left">
+                                <i class="ri-settings-3-line"></i>
+                                <h2>ตัวเลือกขั้นสูง</h2>
+                            </div>
+                            <i class="ri-arrow-down-s-line toggle-icon"></i>
+                        </div>
+                        <div class="advanced-content" id="advancedContent">
+                            <div class="field-group">
+                                <label for="textPlacement">ตำแหน่งข้อความ</label>
+                                <select id="textPlacement" class="select-field">
+                                    <option value="center">Center</option>
+                                    <option value="top">Top</option>
+                                    <option value="bottom">Bottom</option>
+                                    <option value="left">Left</option>
+                                    <option value="right">Right</option>
+                                    <option value="scattered">Scattered / Creative</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="backgroundType">พื้นหลัง</label>
+                                <select id="backgroundType" class="select-field">
+                                    <option value="abstract">Abstract</option>
+                                    <option value="solid-color">Solid Color</option>
+                                    <option value="gradient">Gradient</option>
+                                    <option value="pattern">Pattern</option>
+                                    <option value="photo">Photographic</option>
+                                    <option value="geometric">Geometric Shapes</option>
+                                    <option value="nature">Nature</option>
+                                    <option value="urban">Urban / City</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="quality">คุณภาพ / รายละเอียด</label>
+                                <select id="quality" class="select-field">
+                                    <option value="ultra-detailed">Ultra Detailed (4K+)</option>
+                                    <option value="high-quality" selected>High Quality</option>
+                                    <option value="standard">Standard</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="negativePrompt">Negative Prompt (สิ่งที่ไม่ต้องการ)</label>
+                                <input type="text" id="negativePrompt" placeholder="เช่น blurry, low quality, text error..." class="input-field">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="generate-section">
+                <button id="generateBtn" class="btn-generate">
+                    <i class="ri-sparkle-line"></i>
+                    <span>Generate Prompt</span>
+                </button>
+                <button id="generateWithAI" class="btn-generate btn-ai">
+                    <i class="ri-robot-2-line"></i>
+                    <span>Generate with Gemini AI</span>
+                </button>
+            </div>
+
+            <!-- Output Section -->
+            <section class="card output-section" id="outputSection" style="display: none;">
+                <div class="card-header">
+                    <i class="ri-file-copy-line"></i>
+                    <h2>Generated Prompt</h2>
+                </div>
+                <div class="output-wrapper">
+                    <div class="output-text" id="outputText"></div>
+                    <div class="output-actions">
+                        <button id="copyBtn" class="btn-action">
+                            <i class="ri-file-copy-line"></i>
+                            <span>Copy</span>
+                        </button>
+                        <button id="regenerateBtn" class="btn-action">
+                            <i class="ri-refresh-line"></i>
+                            <span>Regenerate</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>PromptCraft &mdash; Designed for Nanobanana Image Generation</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="ri-check-line"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <p>Generating prompt with Gemini AI...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
